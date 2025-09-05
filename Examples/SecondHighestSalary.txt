@@ -1,0 +1,10 @@
+CREATE FUNCTION getNthHighestSalary(@N INT) RETURNS INT AS
+BEGIN
+    Declare @highestSalary int;
+    set @highestSalary = (Select distinct salary
+        From Employee
+        Order by salary desc
+        OFFSET (@N - 1) ROWS FETCH NEXT 1 ROWS ONLY);
+
+    Return @highestSalary
+END

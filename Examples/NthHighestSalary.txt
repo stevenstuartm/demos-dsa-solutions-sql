@@ -1,0 +1,10 @@
+Leetcode failed no matter what solution was provided (even hardcoded), suggesting that the server is just busted.
+
+CREATE FUNCTION getNthHighestSalary(@N INT) RETURNS INT AS
+BEGIN
+    Return(select top 1 Salary from
+    (
+        select distinct top (@N) salary as Salary from Employees order by Salary desc
+    ) as result
+    order by Salary);
+END
